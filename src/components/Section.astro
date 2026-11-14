@@ -1,7 +1,9 @@
 ---
 const { number, title } = Astro.props;
+// El rótulo sigue el idioma de la página (/es/ o /en/): antes decía «Part» en las dos.
+const label = Astro.url.pathname.includes('/es/') ? 'Parte' : 'Part';
 ---
-<div class="section-divider">Part {number}</div>
+<div class="section-divider">{label} {number}</div>
 <span class="section-number">§ {number}</span>
 <h2 class="section-title" set:html={title} />
 <slot />
