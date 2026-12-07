@@ -102,7 +102,12 @@ try {
     const url_es = row.body_es ? `${base}/es/` : null;
     // `model` solo se toca si el workflow lo declara: mandar null borraría el
     // valor que hubiera escrito la superficie que redactó la pieza.
-    const issuePatch = { status: 'published', url_en, url_es, published_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+    // Una publicación de un solo idioma (p. ej. el inglés que llega después del
+    // español) no borra el enlace del otro idioma ya publicado.
+    const issuePatch = { status: 'published', updated_at: new Date().toISOString() };
+    if (url_es || !url_en) issuePatch.published_at = new Date().toISOString();
+    if (url_en) issuePatch.url_en = url_en;
+    if (url_es) issuePatch.url_es = url_es;
     if (process.env.GLOSSA_MODEL) issuePatch.model = process.env.GLOSSA_MODEL;
     await patchIssue(row.issue_id, issuePatch);
     // The receipt becomes done only after the issue write is confirmed.
