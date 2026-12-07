@@ -15,7 +15,7 @@ The editorial rules in `references/editorial-conventions.md` take precedence ove
 
 If you need to look at examples of the current register, use only these:
 
-- `N° 17` (hildebrandt-law-computer-scientists, both EN and ES) — full canon, all rules applied
+- `N° 17` (hildebrandt-law-computer-scientists, both EN and ES) — full canon, all rules applied. Retired from the site on 2026-12-07 (it had no thesis section); read it from git history: `git show bc89210:src/content/articles/hildebrandt-law-computer-scientists/es.mdx`
 - `N° 20b` (wolff-third-option, ES) — partial canon, gloss pattern correct
 - `N° 18` (wilkerson-beijing-choreography, ES) — partial canon, reflection prompts present
 
